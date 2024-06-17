@@ -1,15 +1,15 @@
-# named-resolver
+# named-secondary
 
-This is cwcontainer to run an ISC `bind` (named) DNS slave. As an exomaple, it mirrors the ROOT zone.
+This container will run an ISC `bind` (named) DNS Secondary. As an exmaple, it mirrors the ROOT zone.
 To get it to mirror the zones you want, simply change the `extra.conf` file.
 
 It runs in a `chroot` which is a little unnecessary, but its not hard, so why not.
 
 The default is to allow **ANYBODY** to send queries to this server. If it is on a
-public IP, you should probabyl have some kind of mechanism to throttle queries, or it
+public IP, you should probably have some kind of mechanism to throttle queries, or it
 may be D/DoS'd.
 
-Alternatively, is you only want certain IPs/subnets to be able to query this slave, then
+Alternatively, if you only want certain IPs/subnets to be able to query this secondary, then
 you can change this line ...
 
 	acl allowed-nets { any; };

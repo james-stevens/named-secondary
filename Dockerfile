@@ -1,7 +1,7 @@
 # (c) Copyright 2019-2021, James Stevens ... see LICENSE for details
 # Alternative license arrangements are possible, contact me for more information
 
-FROM alpine
+FROM alpine:3.18
 
 RUN apk add bind
 
@@ -19,7 +19,9 @@ RUN awk '/^# key /,/^# };$/ { print substr($0,3) }' /etc/bind/rndc.conf > /opt/n
 COPY named.conf /opt/named/etc/bind
 COPY extra.conf /opt/named/etc/bind
 
-RUN chown -R nobody: /opt/named/zones /opt/named/var
+RUN chown -R named: /opt/named/zones /opt/named/var
+
+COPY start_syslogd /usr/local/bin
 
 COPY inittab /etc/inittab
 
