@@ -19,4 +19,4 @@ for file in named.conf extra.conf
 
 chown -R named: ${base}/zones ${base}/var
 
-/usr/sbin/named -f -4 -u named -t ${base}
+exec /usr/sbin/named -f -4 -u named -t ${base}
