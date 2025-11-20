@@ -1,2 +1,2 @@
 ::respawn:/usr/local/bin/start_syslogd
-::respawn:/usr/sbin/named -f -4 -u named -t /opt/named
+::respawn:/usr/local/bin/start_named

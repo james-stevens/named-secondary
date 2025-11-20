@@ -1,28 +1,19 @@
 # (c) Copyright 2019-2021, James Stevens ... see LICENSE for details
 # Alternative license arrangements are possible, contact me for more information
 
-FROM alpine:3.18
+FROM alpine:3.22
+
+RUN addgroup -g 850 -S named
+RUN adduser -u 850 -S -h /dev/null -G named named
 
 RUN apk add bind
 
-RUN mkdir -p /opt /opt/named /opt/named/dev /opt/named/etc
-RUN mkdir -p /opt/named/etc/bind /opt/named/zones /opt/named/var /opt/named/var/run
+RUN ln -fns /opt/data/named/etc/rndc.conf /etc/bind/rndc.conf
+RUN rm -f /etc/bind/rndc.key
 
-RUN cp -a /dev/null /opt/named/dev
-RUN cp -a /dev/zero /opt/named/dev
-RUN cp -a /dev/random /opt/named/dev
-RUN cp -a /dev/urandom /opt/named/dev
-
-RUN rm /etc/bind/rndc.key
-RUN rndc-confgen > /etc/bind/rndc.conf
-RUN awk '/^# key /,/^# };$/ { print substr($0,3) }' /etc/bind/rndc.conf > /opt/named/etc/bind/rndc.conf
-COPY named.conf /opt/named/etc/bind
-COPY extra.conf /opt/named/etc/bind
-
-RUN chown -R named: /opt/named/zones /opt/named/var
-
-COPY start_syslogd /usr/local/bin
-
+COPY bin /usr/local/bin
+COPY etc /usr/local/etc
 COPY inittab /etc/inittab
 
+COPY build.txt /usr/local/etc
 CMD [ "/sbin/init" ]

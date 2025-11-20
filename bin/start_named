@@ -1,0 +1,22 @@
+#! /bin/sh
+
+base="/opt/data/named"
+mkdir -p ${base} ${base}/dev ${base}/etc
+mkdir -p ${base}/etc/bind ${base}/zones ${base}/var ${base}/var/run
+
+cp -a /dev/zero /dev/random /dev/urandom /dev/null ${base}/dev
+
+rndc-confgen > ${base}/etc/rndc.conf
+awk '/^# key /,/^# };$/ { print substr($0,3) }' /etc/bind/rndc.conf > ${base}/etc/bind/rndc.conf
+
+for file in named.conf extra.conf
+	do
+		if ! test -f ${base}/etc/bind/${file}
+			then
+				cp -a /usr/local/etc/${file} ${base}/etc/bind/${file}
+			fi
+	done
+
+chown -R named: ${base}/zones ${base}/var
+
+/usr/sbin/named -f -4 -u named -t ${base}

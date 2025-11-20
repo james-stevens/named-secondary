@@ -1,3 +1,7 @@
 #! /bin/sh
 
-docker run -it -p 1953:953 -p 5300:53/udp -p 5300:53 named-secondary $*
+docker run \
+	--env SYSLOG_STDOUT=Y \
+	-v /opt/data/named-secondary:/opt/data \
+	-p 1953:953 -p 5300:53/udp -p 5300:53 \
+	-it named-secondary $*
